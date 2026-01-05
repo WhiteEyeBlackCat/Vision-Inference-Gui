@@ -1,0 +1,5 @@
+# model weights
+output/weights/*.pth
+
+# plots / outputs (optional)
+#output/plot/

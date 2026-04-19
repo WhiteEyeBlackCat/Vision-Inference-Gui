@@ -50,8 +50,8 @@ class Controller:
         if self.core_f.model is None:
             raise RuntimeError("Model is not loaded. Please load weights (.pth) first.")
 
-        # 1) Read image (BGR)
-        img_bgr = cv2.imread(img_path)
+        # 1) Read image (BGR). Use imdecode so Windows Unicode paths also work.
+        img_bgr = self._read_image_bgr(img_path)
         if img_bgr is None:
             raise RuntimeError(f"cv2.imread failed: {img_path}")
 
@@ -72,6 +72,12 @@ class Controller:
         )
 
         return vis_bgr, num_kept
+
+    def _read_image_bgr(self, img_path: str):
+        data = np.fromfile(img_path, dtype=np.uint8)
+        if data.size == 0:
+            return None
+        return cv2.imdecode(data, cv2.IMREAD_COLOR)
     
     # 2.2
     def show_ResNet18(self) -> str:
